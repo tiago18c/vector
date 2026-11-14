@@ -17,7 +17,7 @@ export const CLOSE_DISCRIMINATOR = 4;
 export const INITIALIZE_NONCE_DISCRIMINATOR = 5;
 
 /** The Vector program: one program for every signing scheme. */
-export const PROGRAM_ID = new PublicKey("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
+export const PROGRAM_ID = new PublicKey("5N1aR1s42HnbnafoTcXR5sFRFqYAzqyp6aTZj4FQERDZ");
 
 /**
  * The program's own errors, as `ProgramError::Custom(code)`; every other

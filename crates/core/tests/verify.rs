@@ -253,7 +253,7 @@ fn tampering_any_committed_byte_fails_verification() {
 /// `sdk/ts/test/verify.test.ts` pins the SAME constant — if either
 /// implementation drifts (hashing, sysvar serialization, flag promotion,
 /// index footer), its half of the pin breaks.
-const PINNED_DIGEST_HEX: &str = "c7a416250641b0799af333015a2b87923131f8cab638b3daafc277e808e74280";
+const PINNED_DIGEST_HEX: &str = "5f6421a71d13d9e622d3fd54ed735a370b5dec1274a34a19607cd93de94f85f2";
 
 #[test]
 fn digest_matches_the_cross_language_pin() {
@@ -288,7 +288,7 @@ fn digest_matches_the_cross_language_pin() {
 /// `sdk/ts/test/verify.test.ts` pins the SAME constant — if either
 /// implementation drifts, its half of the pin breaks.
 const PINNED_REVOCATION_DIGEST_HEX: &str =
-    "40ad59cf6f9853f02d2668e092573e6b7b8131cc0c335dd29a03747759b450cf";
+    "468d9cc733b7f8058d8ddea05be416501e85e9201c88d7f76b84541d92f8983a";
 
 #[test]
 fn revocation_round_trip_and_cross_language_pin() {

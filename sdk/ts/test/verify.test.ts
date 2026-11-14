@@ -191,7 +191,7 @@ describe("sign → verify round trips", () => {
     // Shared with tests/mldsa44.rs: identity, PDA and digest.
     const publicKey = new Uint8Array(1312).fill(0x44);
     const [pda, bump] = findVectorPda(MLDSA44, publicKey);
-    expect(pda.toString()).toBe("DSMGfPwdpxKeB7ai2vYrRSzTLPDTXKTFujjBMeGkKfMc");
+    expect(pda.toString()).toBe("5YFW6DDBy8whfxXwozDfuVFvHMknnuXfaXQ56uZ9kq1s");
     expect(bump).toBe(254);
     const passthrough = createPassthroughInstruction(MLDSA44, publicKey, [
       createWithdrawSubinstruction(MLDSA44, publicKey, addr(9), 1234n),
@@ -200,7 +200,7 @@ describe("sign → verify round trips", () => {
       MLDSA44, new Uint8Array(32).fill(255), publicKey, [], [passthrough]
     );
     expect(Buffer.from(pinned).toString("hex")).toBe(
-      "f15dbead82e22b65227273d9a513ddb6ef718b79d5d37746e34dac35a422d35a"
+      "d2c1ca64f1b5563c46c71af83bf2f1b5a27d9aad28b1c657734334c0ca06fb34"
     );
   });
 });
@@ -285,7 +285,7 @@ describe("eip191 recovery byte", () => {
  * index footer), its half of the pin breaks.
  */
 const PINNED_DIGEST_HEX =
-  "c7a416250641b0799af333015a2b87923131f8cab638b3daafc277e808e74280";
+  "5f6421a71d13d9e622d3fd54ed735a370b5dec1274a34a19607cd93de94f85f2";
 
 describe("cross-language digest pin", () => {
   test("digest matches the constant pinned by the Rust suite", () => {
@@ -312,7 +312,7 @@ describe("cross-language digest pin", () => {
  * implementation drifts, its half of the pin breaks.
  */
 const PINNED_REVOCATION_DIGEST_HEX =
-  "40ad59cf6f9853f02d2668e092573e6b7b8131cc0c335dd29a03747759b450cf";
+  "468d9cc733b7f8058d8ddea05be416501e85e9201c88d7f76b84541d92f8983a";
 
 describe("revocation (inert advance)", () => {
   test("round trip + cross-language pin", () => {

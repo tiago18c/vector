@@ -18,7 +18,7 @@ test("XMSS account and rotation digest match Rust", () => {
   const identity = publicKey;
   const receiver = new PublicKey(new Uint8Array(32).fill(9));
   const [pda, bump] = findVectorPda(XMSS, identity);
-  expect(pda.toString()).toBe("4kd7ArVtukusWaCpQgEZsqabWcnQbB4KjjwYnHVExk7c");
+  expect(pda.toString()).toBe("GvRCpTZxjDoSAma9QS8rJTPkUWQqXGyiJs1duAmZ8HKm");
   expect(bump).toBe(255);
   expect(vectorAccountLen(XMSS)).toBe(121);
 
@@ -52,6 +52,6 @@ test("XMSS account and rotation digest match Rust", () => {
     XMSS, new Uint8Array(32).fill(255), identity, nextKey, [], [passthrough]
   );
   expect(Buffer.from(digest).toString("hex")).toBe(
-    "1d69cda6a40727c8acb398e7318dc67bae02be16b796d4c8031acbbbe22e99a8"
+    "52970dc47fe536f4036ca5c04e78efbe5b226d3dceb05f38dd485d026be3d290"
   );
 });

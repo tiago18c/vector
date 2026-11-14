@@ -27,7 +27,7 @@ fn initialize_checks_key_length_and_pda() {
     // Shared with sdk/ts/test/xmss.test.ts.
     assert_eq!(
         vector.to_string(),
-        "4kd7ArVtukusWaCpQgEZsqabWcnQbB4KjjwYnHVExk7c"
+        "GvRCpTZxjDoSAma9QS8rJTPkUWQqXGyiJs1duAmZ8HKm"
     );
     assert_eq!(bump, 255);
     let receiver = Address::new_from_array([9; 32]);
@@ -44,8 +44,8 @@ fn initialize_checks_key_length_and_pda() {
             None
         ),
         [
-            29, 105, 205, 166, 164, 7, 39, 200, 172, 179, 152, 231, 49, 141, 198, 123, 174, 2, 190,
-            22, 183, 150, 212, 200, 3, 26, 203, 187, 226, 46, 153, 168
+            82, 151, 13, 196, 127, 229, 54, 244, 3, 108, 165, 192, 78, 120, 239, 190, 91, 34, 109,
+            61, 206, 176, 95, 56, 221, 72, 93, 2, 107, 227, 210, 144
         ],
     );
     let accounts = [

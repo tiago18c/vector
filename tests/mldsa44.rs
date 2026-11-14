@@ -233,7 +233,7 @@ fn client_encoding_matches_typescript() {
     let (pda, bump) = find_vector_pda(&MLDSA44, &pk);
     assert_eq!(
         pda.to_string(),
-        "DSMGfPwdpxKeB7ai2vYrRSzTLPDTXKTFujjBMeGkKfMc"
+        "5YFW6DDBy8whfxXwozDfuVFvHMknnuXfaXQ56uZ9kq1s"
     );
     assert_eq!(bump, 254);
     let post = create_passthrough_instruction(
@@ -247,8 +247,8 @@ fn client_encoding_matches_typescript() {
     assert_eq!(
         digest,
         [
-            241, 93, 190, 173, 130, 226, 43, 101, 34, 114, 115, 217, 165, 19, 221, 182, 239, 113,
-            139, 121, 213, 211, 119, 70, 227, 77, 172, 53, 164, 34, 211, 90
+            210, 193, 202, 100, 241, 181, 86, 60, 70, 199, 26, 248, 59, 242, 241, 181, 162, 125,
+            154, 173, 40, 177, 198, 87, 115, 67, 52, 192, 202, 6, 251, 52
         ]
     );
 }
