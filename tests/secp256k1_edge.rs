@@ -56,10 +56,15 @@ fn n_minus_one() -> Secp256k1SigningKey {
     key_from(private)
 }
 
-/// `N` with its last byte raised by `add` (no carry for the values used).
+/// `N + add`, big-endian.
 fn n_plus(add: u8) -> [u8; 32] {
     let mut value = N;
-    value[31] += add;
+    let mut carry = add;
+    for byte in value.iter_mut().rev() {
+        let (sum, overflowed) = byte.overflowing_add(carry);
+        *byte = sum;
+        carry = overflowed as u8;
+    }
     value
 }
 
