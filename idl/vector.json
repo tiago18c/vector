@@ -210,7 +210,11 @@
             "isOptional": true,
             "docs": [
               "A nonce account of the vector, to sign over and move instead of the vector's own nonce. It must be past the slot it was created in."
-            ]
+            ],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionAccountNode",
@@ -223,6 +227,10 @@
               "kind": "publicKeyValueNode",
               "publicKey": "Sysvar1nstructions1111111111111111111111111",
               "identifier": "sysvarInstructions"
+            },
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
             }
           }
         ],
@@ -240,7 +248,11 @@
               "kind": "numberValueNode",
               "number": 0
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -252,7 +264,11 @@
             },
             "docs": [
               "The last slot the transaction may land in, for every signer; u64::MAX for none. Past it, Advance fails with Expired."
-            ]
+            ],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Valid until slot"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -263,7 +279,11 @@
             "docs": [
               "For each vector, in order: its next key, then its signature, each as long as its scheme says.",
               "Next key: Winternitz — a 41-byte key, which must differ from the current one; XMSS — a 41-byte key, the current one to keep it; other schemes — none."
-            ]
+            ],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "discriminators": [
@@ -272,7 +292,12 @@
             "name": "discriminator",
             "offset": 0
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Authorize vector",
+          "interpolatedIntent": "Vector ${accounts.vector} authorizes this transaction until slot ${data.validUntil}"
+        }
       },
       {
         "kind": "instructionNode",
@@ -294,6 +319,10 @@
               "kind": "publicKeyValueNode",
               "publicKey": "Sysvar1nstructions1111111111111111111111111",
               "identifier": "sysvarInstructions"
+            },
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
             }
           }
         ],
@@ -311,7 +340,11 @@
               "kind": "numberValueNode",
               "number": 1
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -321,7 +354,11 @@
             },
             "docs": [
               "num_signers: u8, then for each signer what it signs as (0 the vector, 1 its system PDA), then num_instructions: u8, then for each instruction num_accounts: u8, data_len: u16 LE, data."
-            ]
+            ],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "discriminators": [
@@ -343,7 +380,11 @@
             "isWritable": false,
             "docs": [
               "One vector per signer, in the order of the signer flags."
-            ]
+            ],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionRemainingAccountsNode",
@@ -356,9 +397,17 @@
             "isWritable": false,
             "docs": [
               "For each instruction: its program, then its accounts."
-            ]
+            ],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Run instructions as vector"
+        }
       },
       {
         "kind": "instructionNode",
@@ -398,6 +447,10 @@
               "kind": "publicKeyValueNode",
               "publicKey": "11111111111111111111111111111111",
               "identifier": "splSystem"
+            },
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
             }
           }
         ],
@@ -415,7 +468,11 @@
               "kind": "numberValueNode",
               "number": 2
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -426,7 +483,11 @@
             },
             "docs": [
               "First call only."
-            ]
+            ],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Scheme"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -436,7 +497,11 @@
             },
             "docs": [
               "First call only. The public key or address, as the scheme takes it."
-            ]
+            ],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "discriminators": [
@@ -445,7 +510,12 @@
             "name": "discriminator",
             "offset": 0
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Create vector",
+          "interpolatedIntent": "Create vector ${accounts.vector} paid by ${accounts.payer}"
+        }
       },
       {
         "kind": "instructionNode",
@@ -470,7 +540,11 @@
             "isWritable": true,
             "isSigner": false,
             "isOptional": false,
-            "docs": []
+            "docs": [],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Recipient"
+            }
           }
         ],
         "arguments": [
@@ -487,7 +561,11 @@
               "kind": "numberValueNode",
               "number": 3
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           },
           {
             "kind": "instructionArgumentNode",
@@ -495,9 +573,24 @@
             "type": {
               "kind": "numberTypeNode",
               "format": "u64",
-              "endian": "le"
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 9
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "SOL"
+                }
+              }
             },
-            "docs": []
+            "docs": [],
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Amount"
+            }
           }
         ],
         "discriminators": [
@@ -506,7 +599,12 @@
             "name": "discriminator",
             "offset": 0
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Withdraw from vector",
+          "interpolatedIntent": "Withdraw ${data.lamports} from vector ${accounts.vector} to ${accounts.receiver}"
+        }
       },
       {
         "kind": "instructionNode",
@@ -531,7 +629,11 @@
             "isWritable": true,
             "isSigner": false,
             "isOptional": false,
-            "docs": []
+            "docs": [],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Recipient"
+            }
           },
           {
             "kind": "instructionAccountNode",
@@ -541,7 +643,11 @@
             "isOptional": true,
             "docs": [
               "A nonce account of the vector, to close instead of the vector."
-            ]
+            ],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Nonce account"
+            }
           }
         ],
         "arguments": [
@@ -558,7 +664,11 @@
               "kind": "numberValueNode",
               "number": 4
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "discriminators": [
@@ -567,7 +677,12 @@
             "name": "discriminator",
             "offset": 0
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Close vector",
+          "interpolatedIntent": "Close vector ${accounts.vector} (or its nonce account) and send the balance to ${accounts.receiver}"
+        }
       },
       {
         "kind": "instructionNode",
@@ -612,7 +727,11 @@
               "kind": "numberValueNode",
               "number": 5
             },
-            "defaultValueStrategy": "omitted"
+            "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "discriminators": [
@@ -621,7 +740,12 @@
             "name": "discriminator",
             "offset": 0
           }
-        ]
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Create vector nonce account",
+          "interpolatedIntent": "Make ${accounts.nonce} a nonce account of vector ${accounts.vector}"
+        }
       }
     ],
     "definedTypes": [
@@ -649,42 +773,74 @@
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "none",
-              "discriminator": 0
+              "discriminator": 0,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "None"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "ed25519",
-              "discriminator": 1
+              "discriminator": 1,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "Ed25519"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "eip191",
-              "discriminator": 2
+              "discriminator": 2,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "EIP-191"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "secp256k1",
-              "discriminator": 3
+              "discriminator": 3,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "secp256k1"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "falcon512",
-              "discriminator": 4
+              "discriminator": 4,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "Falcon-512"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "mldsa44",
-              "discriminator": 5
+              "discriminator": 5,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "ML-DSA-44"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "winternitz",
-              "discriminator": 6
+              "discriminator": 6,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "Winternitz"
+              }
             },
             {
               "kind": "enumEmptyVariantTypeNode",
               "name": "xmss",
-              "discriminator": 7
+              "discriminator": 7,
+              "display": {
+                "kind": "enumVariantDisplayNode",
+                "label": "XMSS"
+              }
             }
           ]
         }
