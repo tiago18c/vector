@@ -1,4 +1,4 @@
-use brine_ed25519::{hasher::FastSha512, verify};
+use brine_ed25519::verify;
 use pinocchio::error::ProgramError;
 use solana_address::{bytes_are_curve_point, Address};
 
@@ -84,7 +84,7 @@ unsafe impl SigningScheme for Ed25519 {
         signature: &[u8; 64],
         _next_key: &[u8; 0],
     ) -> Result<(), ProgramError> {
-        verify::<FastSha512>(&self.public_key, signature, &[signed])
+        verify(&self.public_key, signature, &[signed])
             .map_err(|_| ProgramError::MissingRequiredSignature)
     }
 }
