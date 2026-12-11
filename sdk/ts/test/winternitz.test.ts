@@ -17,7 +17,7 @@ test("Winternitz account and rotation message match Rust", () => {
   const identity = publicKey;
   const receiver = new PublicKey(new Uint8Array(32).fill(9));
   const [pda, bump] = findVectorPda(WINTERNITZ, identity);
-  expect(pda.toString()).toBe("HWuuRM4UpgamkTf1yXQwAxpb38X6uzuKteeMPg8tayrv");
+  expect(pda.toString()).toBe("7dcNAbw3hP2tyZyAUb937siZBvGaXZfeMVWaYjUgWSvM");
   expect(bump).toBe(253);
   expect(VECTOR_HEADER_LEN + identity.length).toBe(112 + 41);
 
@@ -32,7 +32,7 @@ test("Winternitz account and rotation message match Rust", () => {
   const nonce = new Uint8Array(32).fill(255);
   const message = advanceMessage([{ scheme: WINTERNITZ, identity, nextKey, nonce }], [], [passthrough]);
   expect(Buffer.from(message).toString("hex")).toBe(
-    "b7a9896530a7a7cb3e793db1465816fdeb559165f8de82dc8bedfd97ff498d12"
+    "54ae91a66d18e0807f404d84e5f9d54f68b1234e09b0285b719c400d85b7e522"
   );
 
   // The Verify names the message and carries the next key and the

@@ -19,8 +19,8 @@ pinocchio::no_allocator!();
 #[cfg(not(feature = "no-entrypoint"))]
 pinocchio::nostd_panic_handler!();
 
-// A placeholder until the program has its deployment key.
-declare_id!("9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv");
+// Airlock's devnet deployment.
+declare_id!("4eXpvxRmPvGYrnMaLTvtr5jX4YNNTeqgMGqjwtBqwZvc");
 
 /// Length of the identity: the key that signs next.
 pub const IDENTITY_LEN: usize = PUBLIC_KEY_LEN;

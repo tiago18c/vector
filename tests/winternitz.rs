@@ -38,7 +38,7 @@ fn initialize_and_client_encoding() {
     // Shared with sdk/ts/test/winternitz.test.ts.
     assert_eq!(
         vector.to_string(),
-        "HWuuRM4UpgamkTf1yXQwAxpb38X6uzuKteeMPg8tayrv"
+        "7dcNAbw3hP2tyZyAUb937siZBvGaXZfeMVWaYjUgWSvM"
     );
     assert_eq!(bump, 253);
     let receiver = Address::new_from_array([9; 32]);
@@ -62,8 +62,8 @@ fn initialize_and_client_encoding() {
             None
         ),
         [
-            183, 169, 137, 101, 48, 167, 167, 203, 62, 121, 61, 177, 70, 88, 22, 253, 235, 85, 145,
-            101, 248, 222, 130, 220, 139, 237, 253, 151, 255, 73, 141, 18
+            84, 174, 145, 166, 109, 24, 224, 128, 127, 64, 77, 132, 229, 249, 213, 79, 104, 177,
+            35, 78, 9, 176, 40, 91, 113, 156, 64, 13, 133, 183, 229, 34
         ],
     );
 

@@ -19,7 +19,7 @@ export enum WinternitzError {
  * the key that signs next, and every advance carries the one after it as its
  * next key.
  */
-export const WINTERNITZ = new PublicKey("9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv");
+export const WINTERNITZ = new PublicKey("4eXpvxRmPvGYrnMaLTvtr5jX4YNNTeqgMGqjwtBqwZvc");
 
 /** Initialize a stable account with its first signing key. */
 export function createInitializeWinternitz(

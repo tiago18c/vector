@@ -570,9 +570,9 @@ fn client_encoding_matches_typescript() {
     let (pda, bump) = find_vector_pda(&MLDSA44, &identity);
     assert_eq!(
         pda.to_string(),
-        "H5JWFnn11nnKqGojgC6J6XGPC25to45nNYhs3xVJu7uc"
+        "F6G5Dcmcerg5qHYHQCQrgXnYX3N9HgUR8ipevuVZ985D"
     );
-    assert_eq!(bump, 253);
+    assert_eq!(bump, 255);
     let post = create_passthrough_instruction(
         &[PassthroughSigner::vector(&MLDSA44, &identity)],
         &[create_withdraw_subinstruction(
@@ -589,8 +589,8 @@ fn client_encoding_matches_typescript() {
     assert_eq!(
         message,
         [
-            0, 201, 60, 241, 218, 52, 27, 58, 149, 246, 100, 248, 87, 187, 147, 154, 176, 89, 119,
-            244, 61, 145, 158, 30, 201, 41, 218, 47, 84, 57, 209, 89
+            255, 61, 73, 8, 78, 108, 19, 179, 231, 242, 235, 45, 206, 103, 102, 28, 87, 186, 143,
+            33, 93, 243, 4, 210, 176, 129, 3, 110, 240, 26, 123, 24
         ]
     );
 }

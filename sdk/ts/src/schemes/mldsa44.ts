@@ -22,7 +22,7 @@ export const MLDSA44_IDENTITY_LEN = 20544;
 export const MLDSA44_SIGNATURE_LEN = 2420;
 
 /** ML-DSA-44. The identity is {@link mldsa44Identity} of the public key. */
-export const MLDSA44 = new PublicKey("8pDjwAqThtE93dqcF4oa9ijsnQyiZV7qBcTuqJ6Hh59x");
+export const MLDSA44 = new PublicKey("6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh");
 
 // ── The prepared key ─────────────────────────────────────────────────
 //

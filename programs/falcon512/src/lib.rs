@@ -23,8 +23,8 @@ pinocchio::no_allocator!();
 #[cfg(not(feature = "no-entrypoint"))]
 pinocchio::nostd_panic_handler!();
 
-// A placeholder until the program has its deployment key.
-declare_id!("EziKVYLrMyDsHi8TLtKD6LQEkwAEa8eyCrywGJAL2CfJ");
+// Airlock's devnet deployment.
+declare_id!("BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU");
 
 /// Length of the wire public key.
 pub const PUBLIC_KEY_LEN: usize = FALCON_512_PUBKEY_LEN;

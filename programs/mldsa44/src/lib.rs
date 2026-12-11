@@ -54,8 +54,8 @@ pinocchio::no_allocator!();
 #[cfg(not(feature = "no-entrypoint"))]
 pinocchio::nostd_panic_handler!();
 
-// A placeholder until the program has its deployment key.
-declare_id!("8pDjwAqThtE93dqcF4oa9ijsnQyiZV7qBcTuqJ6Hh59x");
+// Airlock's devnet deployment.
+declare_id!("6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh");
 
 /// A prepared key, with SHAKE128/256 as FIPS 204 specifies.
 type PreparedKey = PreparedVerifyingKey<false>;

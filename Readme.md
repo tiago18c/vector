@@ -88,7 +88,7 @@ A V1 transaction carries its limits in the message: compute units, loaded accoun
 
 ## Verifiers
 
-Vector is one program, `vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV`, for every signing scheme. It checks no signature. It lives in [`programs/vector`](programs/vector/), with one file per instruction in [`src/instructions`](programs/vector/src/instructions/). A scheme is a verifier program in [`programs`](programs/), and an account names its verifier in its header and in its address. Adding a scheme is deploying a verifier: the Vector program does not change, and `Initialize` takes any verifier address but zero.
+Vector is one program, `DbtwJUKgyCDmYds6k1137Pq28hX9g12LtfCWLkDHAzib`, for every signing scheme. It checks no signature. It lives in [`programs/vector`](programs/vector/), with one file per instruction in [`src/instructions`](programs/vector/src/instructions/). A scheme is a verifier program in [`programs`](programs/), and an account names its verifier in its header and in its address. Adding a scheme is deploying a verifier: the Vector program does not change, and `Initialize` takes any verifier address but zero.
 
 A verifier's instruction is `Verify`, with no discriminator (see [What a `Verify` carries](#what-a-verify-carries)). It reads the key at offset 112 of its first account, after the header. Only [ML-DSA-44](#ml-dsa-44) has two more, to prepare its key.
 
@@ -104,17 +104,17 @@ A verifier's instruction is `Verify`, with no discriminator (see [What a `Verify
 | [Winternitz](programs/winternitz/) | 41-byte current key | 849 bytes | the next 41-byte key | its SHA-256 |
 | [XMSS](programs/xmss/) | 41-byte current key + 4 B next leaf | 1,037 bytes | the next key and leaf, 45 bytes | its SHA-256 |
 
-The verifiers' program IDs in this repository are placeholders until they are deployed. The compute units are those of one signer's `Verify` and `Advance`, measured with Mollusk on local SBPF. They are approximate: the hashing grows with the transaction.
+Airlock's fork deploys Vector and the Ed25519, Falcon-512, ML-DSA-44, Winternitz and XMSS verifiers on devnet; the Secp256k1 and EIP-191 IDs are placeholders. The compute units are those of one signer's `Verify` and `Advance`, measured with Mollusk on local SBPF. They are approximate: the hashing grows with the transaction.
 
-| Verifier | Program ID (placeholder) | `Verify` + `Advance` |
+| Verifier | Program ID | `Verify` + `Advance` |
 |----------|--------------------------|----------------------|
-| Ed25519 | `7x4nUXXKCHCfg6zCM2eHXcBYFVs7kJWkWqVX5EAR3sNf` | 13.6K CU |
-| Secp256k1 | `7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV` | 72.5K CU |
-| EIP-191 | `2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3` | 26.6K CU |
-| Falcon-512 | `EziKVYLrMyDsHi8TLtKD6LQEkwAEa8eyCrywGJAL2CfJ` | 180K CU |
-| ML-DSA-44 | `8pDjwAqThtE93dqcF4oa9ijsnQyiZV7qBcTuqJ6Hh59x` | 262K CU |
-| Winternitz | `9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv` | 38.7K CU, with a `Withdraw` |
-| XMSS | `DYXnVKwsUcbwMqiCSoQK8tJeYyRRPn9A8eCx4iw9aG9P` | 38.0K CU |
+| Ed25519 | `HDNyTFV8Z7UKeyDiYbPGtcZu6GcpnXyhVvgDJ3tdvnEM` | 13.6K CU |
+| Secp256k1 | `7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV` (placeholder) | 72.5K CU |
+| EIP-191 | `2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3` (placeholder) | 26.6K CU |
+| Falcon-512 | `BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU` | 180K CU |
+| ML-DSA-44 | `6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh` | 262K CU |
+| Winternitz | `4eXpvxRmPvGYrnMaLTvtr5jX4YNNTeqgMGqjwtBqwZvc` | 38.7K CU, with a `Withdraw` |
+| XMSS | `8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp` | 38.0K CU |
 
 ### Writing a verifier
 A verifier is any program. Vector keeps no list of them: `Initialize` takes any verifier address but zero, and the seven here get no special treatment. A new one is a program ID and one function, `verify(identity, entry)`, on the [`vector-verifier`](crates/verifier/) crate, which reads the accounts and hands over the key, the message, the next key and the signature. [`programs/winternitz`](programs/winternitz/) is the smallest example.
