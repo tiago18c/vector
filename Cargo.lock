@@ -476,13 +476,14 @@ dependencies = [
 
 [[package]]
 name = "brine-ed25519"
-version = "0.7.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "536f8bb9c3ff933cec479bc6e2e109326aa0740a1bb24ac6064d142f85ae6195"
+checksum = "51133c0a7ec8c43b58aa2c6598e93813e121cdd83636f3df1be9bcb9fda5e8f4"
 dependencies = [
  "curve25519-dalek",
  "sha2 0.10.9",
  "solana-address 2.9.0",
+ "solana-define-syscall 5.2.0",
  "solana-program-error",
 ]
 
@@ -2376,6 +2377,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ee9c987913768643be3f4fc5f8ec667e8ec19e59e6d131688ade8d1430dafe9"
 
 [[package]]
+name = "solana-hmac-drbg"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87743dd1a759db7a56d04c305fd26e7b14b14dd21fdf3641ad836abf2a562f42"
+dependencies = [
+ "solana-hmac-sha256",
+]
+
+[[package]]
+name = "solana-hmac-sha256"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47350c783c1e63a2bd49b4b370a27486c14b868e2072ee853623aea258f84136"
+dependencies = [
+ "solana-nostd-sha256",
+]
+
+[[package]]
 name = "solana-instruction"
 version = "3.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2764,6 +2783,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "solana-rfc6979"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5cadb1e5ad4adaad9c19e84390b117e937745d41a92a85c4a280acab7339d74e"
+dependencies = [
+ "solana-hmac-drbg",
+]
+
+[[package]]
 name = "solana-sanitize"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2824,8 +2852,10 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "281a731b503681d09ae7f0710f625c004a521fc2b02fbf199f4d1f6171bfc671"
 dependencies = [
+ "solana-nostd-keccak",
  "solana-nostd-sha256",
  "solana-program-error",
+ "solana-rfc6979",
  "solana-secp256k1",
 ]
 

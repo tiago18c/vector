@@ -7,7 +7,6 @@
 //! small order, and the runtime refuses what does not decompress.
 #![no_std]
 
-use brine_ed25519::hasher::FastSha512;
 use pinocchio::{error::ProgramError, AccountView, Address, ProgramResult};
 use solana_address::declare_id;
 use vector_verifier::{signed, Entry, SIGNED_LEN};
@@ -56,5 +55,5 @@ pub fn verify(identity: &[u8], entry: &Entry) -> ProgramResult {
 // SBF branch can cross.
 #[inline(never)]
 fn signed_by(key: &Address, signature: &[u8; 64], signed: &[u8; SIGNED_LEN]) -> ProgramResult {
-    brine_ed25519::verify::<FastSha512>(key, signature, &[signed])
+    brine_ed25519::verify_strict(key, signature, &[signed])
 }

@@ -130,7 +130,7 @@ What a verifier can do is bounded:
 - **A long identity** comes from a source account that the verifier fills, as ML-DSA-44's does (see [Initialization](#initialization)).
 
 ### Ed25519
-A verifier program, [`programs/ed25519`](programs/ed25519/). The key is the signer's 32-byte Ed25519 public key, stored as given. The 64-byte `(R, s)` signature is verified directly over the 39 bytes `"vector:" || message`, with [`brine-ed25519`](https://github.com/zfedoran/brine-ed25519) and its `fast-sha512` feature. A key that is not a point of large order in its one canonical encoding never verifies: `brine-ed25519` refuses the eight points of small order, and the runtime refuses what does not decompress.
+A verifier program, [`programs/ed25519`](programs/ed25519/). The key is the signer's 32-byte Ed25519 public key, stored as given. The 64-byte `(R, s)` signature is verified directly over the 39 bytes `"vector:" || message`, with `verify_strict` from [`brine-ed25519`](https://github.com/zfedoran/brine-ed25519), which hashes the challenge with the `sol_sha512` syscall (SIMD-0512). A key that is not a point of large order in its one canonical encoding never verifies: `brine-ed25519` refuses the eight points of small order, and the runtime refuses what does not decompress.
 
 ### Secp256k1 (plain ECDSA)
 A standard secp256k1 ECDSA signer with sec1-compressed public keys. A verifier program, [`programs/secp256k1`](programs/secp256k1/). The key is the 33-byte compressed pubkey (`0x02`/`0x03` prefix + 32-byte x-coordinate). Signatures are 64 bytes `(r, s)` with no recovery byte; verification runs standard ECDSA via the [`solana-secp256k1-ecdsa`](https://crates.io/crates/solana-secp256k1-ecdsa) crate. `Initialize` stores the key as given; one that is not a compressed point of the curve never verifies.
@@ -533,7 +533,7 @@ The message computed at sign time **is** the nonce after that advance lands, so 
 
 ## Build
 
-Build each program with `cargo build-sbf --arch v0 --manifest-path programs/<name>/Cargo.toml`: `vector`, and the verifiers `ed25519`, `secp256k1`, `eip191`, `falcon512`, `mldsa44`, `winternitz` and `xmss`. The Vector program is 38,864 bytes. The `--arch v0` matters from `cargo-build-sbf` 4.4 on, which builds SBPF v3 by default: dependencies call `sol_sha256`, `sol_keccak256`, `sol_curve_multiscalar_mul` and `sol_secp256k1_recover` as dynamic syscalls, which a v3 build does not link. None is deployed.
+Build each program with `cargo build-sbf --manifest-path programs/<name>/Cargo.toml`, with `cargo-build-sbf` 4.4 or later: `vector`, and the verifiers `ed25519`, `secp256k1`, `eip191`, `falcon512`, `mldsa44`, `winternitz` and `xmss`. It builds SBPF v3, the only version a cluster with SIMD-0500 deploys. A v3 build links static syscalls only, so the dependencies are built with their `static-syscalls` features. Airlock's deployment is on devnet.
 
 ## License
 MIT
