@@ -533,7 +533,7 @@ The message computed at sign time **is** the nonce after that advance lands, so 
 
 ## Build
 
-Build each program with `cargo build-sbf --manifest-path programs/<name>/Cargo.toml`, with `cargo-build-sbf` 4.4 or later: `vector`, and the verifiers `ed25519`, `secp256k1`, `eip191`, `falcon512`, `mldsa44`, `winternitz` and `xmss`. It builds SBPF v3, the only version a cluster with SIMD-0500 deploys. A v3 build links static syscalls only, so the dependencies are built with their `static-syscalls` features. Airlock's deployment is on devnet.
+Build each program with `cargo build-sbf --manifest-path programs/<name>/Cargo.toml`, with `cargo-build-sbf` 4.4 or later: `vector`, and the verifiers `ed25519`, `secp256k1`, `eip191`, `falcon512`, `mldsa44`, `winternitz` and `xmss`. It builds SBPF v3, the only version a cluster with SIMD-0500 deploys. A v3 build links static syscalls only, so the dependencies are built with their `static-syscalls` features. Airlock's deployment is on devnet. [`idl/`](idl/) holds a Codama IDL, with display nodes, for Vector and each deployed verifier.
 
 ## License
 MIT
