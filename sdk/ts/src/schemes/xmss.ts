@@ -15,7 +15,7 @@ export enum XmssError {
 }
 
 /** The XMSS verifier. */
-export const XMSS = new PublicKey("xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt");
+export const XMSS = new PublicKey("8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp");
 
 /**
  * What an XMSS account stores: `publicKey`, and `nextLeaf`, the lowest leaf

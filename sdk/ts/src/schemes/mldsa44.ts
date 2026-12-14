@@ -7,7 +7,7 @@ import { signed, vectorSigner, type SignBytes, type VectorSigner } from "../sign
 export const MLDSA44_IDENTITY_LEN = 21856;
 
 /** The ML-DSA-44 (FIPS 204) verifier. */
-export const MLDSA44 = new PublicKey("MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA");
+export const MLDSA44 = new PublicKey("6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh");
 
 /**
  * The signer of a 1,312-byte public key. `sign` signs the bytes it is given

@@ -10,7 +10,7 @@ test("Winternitz account and rotation message match Rust", async () => {
   const signature = new Uint8Array(849).fill(5);
   const signer = winternitzSigner(publicKey, nextKey, () => signature);
   const [payer, receiver] = [8, 9].map((byte) => new PublicKey(new Uint8Array(32).fill(byte)));
-  expect(signer.address.toBase58()).toBe("HWuuRM4UpgamkTf1yXQwAxpb38X6uzuKteeMPg8tayrv");
+  expect(signer.address.toBase58()).toBe("4Z9PSM1TJeV6ioo77XwbLnoMJCLtJfwtmPgeyq848Z4W");
 
   const [create, ...more] = initialize(payer, signer);
   expect(more).toEqual([]);
@@ -26,7 +26,7 @@ test("Winternitz account and rotation message match Rust", async () => {
     });
   const { instructions, nextNonce } = await run();
   expect(Buffer.from(nextNonce).toString("hex")).toBe(
-    "b7a9896530a7a7cb3e793db1465816fdeb559165f8de82dc8bedfd97ff498d12"
+    "45c8f8908eeac9c8ba59ccb4f1991828b4efcebbe045a68f57d29f80f055a007"
   );
 
   // The Verify names the message and carries the next key and the

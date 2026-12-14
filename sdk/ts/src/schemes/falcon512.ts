@@ -19,7 +19,7 @@ export const FALCON512_IDENTITY_LEN = 1024;
 export const FALCON512_SIGNATURE_LEN = 666;
 
 /** Falcon-512. The identity is {@link falcon512Identity} of the wire public key. */
-export const FALCON512 = new PublicKey("Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb");
+export const FALCON512 = new PublicKey("BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU");
 
 // ── The prepared key ─────────────────────────────────────────────────
 //

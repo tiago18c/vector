@@ -25,7 +25,7 @@ pub use state::{NonceAccount, VectorAccount, VECTOR_SEED};
 
 #[cfg(feature = "idl")]
 codama::codama_program!(name = "vector");
-declare_id!("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
+declare_id!("DbtwJUKgyCDmYds6k1137Pq28hX9g12LtfCWLkDHAzib");
 
 /// The program's instructions: the first byte of an instruction's data.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

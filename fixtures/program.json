@@ -9,12 +9,12 @@
   "falcon512SignatureLen": 666,
   "xmssPublicKeyLen": 41,
   "verifiers": {
-    "ed25519": "ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG",
-    "mldsa44": "MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA",
-    "falcon512": "Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb",
+    "ed25519": "HDNyTFV8Z7UKeyDiYbPGtcZu6GcpnXyhVvgDJ3tdvnEM",
+    "mldsa44": "6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh",
+    "falcon512": "BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU",
     "secp256k1": "7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV",
     "eip191": "2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3",
     "winternitz": "9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv",
-    "xmss": "xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt"
+    "xmss": "8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp"
   }
 }

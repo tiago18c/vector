@@ -10,7 +10,7 @@ test("XMSS account and rotation message match Rust", async () => {
   const signature = new Uint8Array(1037).fill(5);
   const signer = xmssSigner(publicKey, nextKey, () => signature);
   const [payer, receiver] = [8, 9].map((byte) => new PublicKey(new Uint8Array(32).fill(byte)));
-  expect(signer.address.toBase58()).toBe("wNwx7zjap1pSsTDpNBXpv1C5zbBm8nmCnfsw5gT3Gvq");
+  expect(signer.address.toBase58()).toBe("883jMS5sKNgL3VLLYUuDPAPph8WJ9KJiJdjzHM3eSyUw");
 
   const [create, ...more] = initialize(payer, signer);
   expect(more).toEqual([]);
@@ -26,7 +26,7 @@ test("XMSS account and rotation message match Rust", async () => {
     });
   const { instructions, nextNonce } = await run();
   expect(Buffer.from(nextNonce).toString("hex")).toBe(
-    "7e8c0a5f9ae276bee3f044745a52240452a8f4aeeca2fdf8598780e3d84ee4f4"
+    "85a598e30c31a49f497db024db96269610d06f5cad251cec3b534e682925ed50"
   );
 
   // The Verify names the message and carries the next key and the

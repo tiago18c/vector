@@ -4,7 +4,7 @@ import { exactly } from "../bytes.js";
 import { signed, vectorSigner, type SignBytes, type VectorSigner } from "../signer.js";
 
 /** The Ed25519 verifier. */
-export const ED25519 = new PublicKey("ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG");
+export const ED25519 = new PublicKey("HDNyTFV8Z7UKeyDiYbPGtcZu6GcpnXyhVvgDJ3tdvnEM");
 
 /**
  * The signer of a 32-byte public key. `sign` signs the bytes it is given, as
