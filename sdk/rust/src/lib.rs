@@ -51,7 +51,7 @@ pub enum VectorInstruction {
         )),
         codama(display(
             intent = "Authorize vector",
-            interpolated_intent = "Authorize this transaction until slot ${data.validUntil}"
+            interpolated_intent = "Authorize this transaction, valid until slot ${data.validUntil}"
         ))
     )]
     Advance,
@@ -62,7 +62,7 @@ pub enum VectorInstruction {
         codama(account(name = "instructions_sysvar", default_value = sysvar("instructions"), display(skip = always))),
         codama(argument("signers", array(boolean, prefixed_count(number(u8))), docs = "How each signer signs: 0 as its vector account, 1 as its system PDA")),
         codama(argument("instructions", array(struct(field("account_count", number(u8)), field("data", size_prefix(bytes, number(u16)))), prefixed_count(number(u8))))),
-        codama(remaining_accounts(argument("accounts"), docs = "Each signer's vector account; then for each instruction, its program and its accounts", display(skip = always))),
+        codama(remaining_accounts(argument("accounts"), docs = "Each signer's vector account; then for each instruction, its program and its accounts")),
         codama(display(intent = "Run instructions as vector")),
     )]
     Passthrough,
@@ -77,8 +77,8 @@ pub enum VectorInstruction {
         codama(account(name = "verifier", docs = "The program that checks the key's signatures", display(label = "Verifier"))),
         codama(argument("key", bytes, docs = "What the account is created with; empty to continue an account")),
         codama(display(
-            intent = "Create vector",
-            interpolated_intent = "Create vector ${accounts.vector} checked by ${accounts.verifier}, paid by ${accounts.payer}"
+            intent = "Set up vector",
+            interpolated_intent = "Set up vector ${accounts.vector} verified by ${accounts.verifier}"
         )),
     )]
     Initialize,
@@ -89,10 +89,10 @@ pub enum VectorInstruction {
         feature = "idl",
         codama(account(name = "vector", signer, writable)),
         codama(account(name = "receiver", writable, display(label = "Recipient"))),
-        codama(argument("lamports", number(u64))),
+        codama(argument("lamports", number(u64, display = amount(decimals = 9, unit = "SOL")))),
         codama(display(
             intent = "Withdraw from vector",
-            interpolated_intent = "Withdraw ${data.lamports} lamports from vector ${accounts.vector} to ${accounts.receiver}"
+            interpolated_intent = "Withdraw ${data.lamports} from vector ${accounts.vector} to ${accounts.receiver}"
         ))
     )]
     Withdraw,
@@ -121,7 +121,7 @@ pub enum VectorInstruction {
         codama(account(name = "vector")),
         codama(display(
             intent = "Create vector nonce account",
-            interpolated_intent = "Make ${accounts.nonceAccount} a nonce account of vector ${accounts.vector}"
+            interpolated_intent = "Create nonce account ${accounts.nonceAccount} for vector ${accounts.vector}"
         ))
     )]
     InitializeNonce,
@@ -150,12 +150,12 @@ pub enum VectorInstruction {
         codama(account(
             name = "verifier",
             docs = "The program that checks the new key's signatures",
-            display(label = "Verifier")
+            display(label = "New verifier")
         )),
         codama(argument("key", bytes)),
         codama(display(
-            intent = "Migrate vector",
-            interpolated_intent = "Give vector ${accounts.vector} a new key checked by ${accounts.verifier}, paid by ${accounts.payer}"
+            intent = "Migrate vector verifier",
+            interpolated_intent = "Migrate vector ${accounts.vector} to a new key verified by ${accounts.verifier}"
         ))
     )]
     Migrate,
