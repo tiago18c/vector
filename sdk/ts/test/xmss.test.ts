@@ -10,7 +10,7 @@ test("XMSS account and rotation digest match Rust", async () => {
   // Leaf 0 is the lowest that may sign, and leaf 2 signs.
   const signer = xmssSigner(publicKey, 0, 2, () => signature);
   const [payer, receiver] = [8, 9].map((byte) => new PublicKey(new Uint8Array(32).fill(byte)));
-  expect(signer.address.toBase58()).toBe("85oFi9EGe25EwEJdJBaAUceQPSrMorQewjRUAkSbEspL");
+  expect(signer.address.toBase58()).toBe("9pUGAu2sBhS12TErjxoCLSQdKv5MZUDYHNsXP7FDh2eY");
 
   const [create, ...more] = initialize(payer, signer);
   expect(more).toEqual([]);
@@ -26,7 +26,7 @@ test("XMSS account and rotation digest match Rust", async () => {
     });
   const { instructions, nextNonce } = await run();
   expect(Buffer.from(nextNonce).toString("hex")).toBe(
-    "9334bf36593e9f8419c1f1a918976282c22b1751b8f4a0e4647c5af338c80159"
+    "6521a63dc63b1478d6f9101465a25f685641524917a340d5bbce74e49187eecb"
   );
 
   // The Verify names the digest, and carries the key, the lowest leaf and the

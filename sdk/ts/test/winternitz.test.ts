@@ -10,7 +10,7 @@ test("Winternitz account and rotation digest match Rust", async () => {
   const signature = new Uint8Array(849).fill(5);
   const signer = winternitzSigner(publicKey, nextKey, () => signature);
   const [payer, receiver] = [8, 9].map((byte) => new PublicKey(new Uint8Array(32).fill(byte)));
-  expect(signer.address.toBase58()).toBe("FW9iiCR12EJGH8kVdLiobJ4MZJKf35a7ZxbTYmKQtE4E");
+  expect(signer.address.toBase58()).toBe("CoeTatLmpNigNStfawhEVPWk1UWULCaKghTaY6azdYUL");
 
   const [create, ...more] = initialize(payer, signer);
   expect(more).toEqual([]);
@@ -26,7 +26,7 @@ test("Winternitz account and rotation digest match Rust", async () => {
     });
   const { instructions, nextNonce } = await run();
   expect(Buffer.from(nextNonce).toString("hex")).toBe(
-    "631b221d45eca3ba146fc268752d8a353437cb4b908a6984344dfe89f4d59765"
+    "7c63f31d8370eb21d6ad19031b45c90c6d3adbe27e9164360bf5065935d7ba86"
   );
 
   // The Verify names the digest, and carries the key and the signature; the advance the expiry (u64 LE, here never), then
