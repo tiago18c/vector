@@ -27,7 +27,7 @@ pub struct VectorAccount {
     /// What the next signature must be made over.
     ///
     /// It is a SHA-256: of the seed and a slot hash at first, then of each
-    /// advance's message. It is zero until `Initialize` has finished writing
+    /// advance's digest. It is zero until `Initialize` has finished writing
     /// the identity.
     pub nonce: [u8; 32],
 
@@ -66,6 +66,7 @@ const _: () = assert!(align_of::<VectorAccount>() == 1 && align_of::<NonceAccoun
 const _: () = assert!(VectorAccount::HEADER_LEN == vector_interface::IDENTITY);
 // The key's length is where the verifiers read it.
 const _: () = assert!(core::mem::offset_of!(VectorAccount, key_len) == vector_interface::KEY_LEN);
+const _: () = assert!(core::mem::offset_of!(VectorAccount, verifier) == vector_interface::VERIFIER);
 const _: () = assert!(VectorAccount::HEADER_LEN > NonceAccount::LEN);
 
 impl VectorAccount {

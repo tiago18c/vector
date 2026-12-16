@@ -6,9 +6,9 @@ use mollusk_svm::{
 };
 use solana_account::Account;
 use solana_address::Address;
-use solana_instruction::Instruction;
+use solana_instruction::{error::InstructionError, Instruction};
 use solana_program_error::ProgramError;
-use solana_system_interface::instruction::transfer;
+use solana_system_interface::instruction::{assign, transfer};
 use vector_signer::{create_withdraw_instruction, execute, Options, VectorError, VectorSigner};
 
 use crate::common::{
@@ -126,8 +126,61 @@ fn system_passthrough_signs_as_the_system_pda() {
         .accounts
         .push((other, Account::new(1_000_000, 0, &Address::default())));
     let (result, accounts) = world.run(vec![wrong], 0);
-    assert!(matches!(result, TransactionProgramResult::Failure(2, _)));
+    assert_eq!(
+        result,
+        TransactionProgramResult::UnknownError(2, InstructionError::PrivilegeEscalation)
+    );
     assert_eq!(World::lamports(&accounts, &other), 1_000_000);
+}
+
+/// The system PDA stays the System program's. The System program assigns it
+/// to any program if asked, this one included, so `Passthrough` refuses it
+/// afterwards. The vector account is Vector's, so the runtime refuses the
+/// System program's change of its owner. Each leaves both where they were.
+#[test]
+fn passthrough_keeps_the_system_pda_the_system_programs() {
+    let world = World::new();
+    let thief = Address::new_unique();
+    for (account, owner, refused) in [
+        (
+            world.system,
+            thief,
+            TransactionProgramResult::Failure(2, ProgramError::IllegalOwner),
+        ),
+        (
+            world.system,
+            vector_signer::ID,
+            TransactionProgramResult::Failure(2, ProgramError::IllegalOwner),
+        ),
+        (
+            world.vector,
+            thief,
+            TransactionProgramResult::UnknownError(2, InstructionError::ModifiedProgramId),
+        ),
+    ] {
+        let given = world.passthrough(&[assign(&account, &owner)]);
+        let (result, accounts) = world.run(vec![given], 0);
+        assert_eq!(result, refused);
+        assert_eq!(accounts, world.accounts);
+    }
+}
+
+/// An account signs an instruction only where the signed transaction marks
+/// it a signer. One that also signs another instruction gives this one no
+/// signature: here the System program refuses a transfer from the system PDA,
+/// listed as no signer, and nothing moves.
+#[test]
+fn passthrough_signs_only_where_the_transaction_says() {
+    let world = World::new();
+    let mut unsigned = transfer(&world.system, &world.receiver, 4_000_000);
+    unsigned.accounts[0].is_signer = false;
+    let passthrough = world.passthrough(&[transfer(&world.system, &world.receiver, 1), unsigned]);
+    let (result, accounts) = world.run(vec![passthrough], 0);
+    assert_eq!(
+        result,
+        TransactionProgramResult::Failure(2, ProgramError::MissingRequiredSignature)
+    );
+    assert_eq!(accounts, world.accounts);
 }
 
 #[test]

@@ -15,8 +15,6 @@
 //! transactions.
 #![cfg_attr(not(feature = "client"), no_std)]
 
-use solana_address::declare_id;
-
 mod error;
 mod state;
 
@@ -24,15 +22,18 @@ pub use error::VectorError;
 pub use state::{NonceAccount, VectorAccount, VECTOR_SEED};
 
 #[cfg(feature = "idl")]
-codama::codama_program!(name = "vector");
-declare_id!("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
+codama::codama_program!(
+    name = "vector",
+    address = "vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV"
+);
+pub use vector_interface::ID;
 
 /// The program's instructions: the first byte of an instruction's data.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "idl", derive(codama::CodamaInstructions))]
 #[repr(u8)]
 pub enum VectorInstruction {
-    /// Move the nonce of every signer to the message their keys signed. The
+    /// Move the nonce of every signer to the digest their keys signed. The
     /// `Verify` of each comes right before it, in the same order. The
     /// accounts are each signer's vector account, writable, followed by its
     /// nonce account if it signs over one, and then the instructions sysvar.
@@ -42,6 +43,11 @@ pub enum VectorInstruction {
             "valid_until",
             number(u64),
             docs = "The last slot the transaction may land in; u64::MAX for none"
+        )),
+        codama(argument(
+            "nexts",
+            bytes,
+            docs = "For each signer, in order: 0 if its identity stays, or 1 and the 32 bytes it becomes"
         )),
         codama(remaining_accounts(
             argument("signers"),
@@ -56,7 +62,7 @@ pub enum VectorInstruction {
         feature = "idl",
         codama(account(name = "instructions_sysvar", default_value = sysvar("instructions"))),
         codama(argument("signers", array(boolean, prefixed_count(number(u8))), docs = "How each signer signs: 0 as its vector account, 1 as its system PDA")),
-        codama(argument("instructions", array(struct(field("account_count", number(u8)), field("data", size_prefix(bytes, number(u16)))), prefixed_count(number(u8))))),
+        codama(argument("instructions", array(struct(field("account_count", number(u8)), field("signer_mask", number(u64)), field("data", size_prefix(bytes, number(u16)))), prefixed_count(number(u8))))),
         codama(remaining_accounts(argument("accounts"), docs = "Each signer's vector account; then for each instruction, its program and its accounts")),
     )]
     Passthrough,
@@ -138,7 +144,7 @@ mod instructions;
 #[cfg(feature = "client")]
 mod signer;
 
-/// What a key signs: `"vector:" || message`.
+/// What a key signs: `"vector:" || digest`.
 #[cfg(feature = "client")]
 pub use vector_interface::signed;
 #[cfg(feature = "client")]

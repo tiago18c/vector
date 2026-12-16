@@ -2,8 +2,8 @@
 //! and one of them could pass it back to Vector: to close the account, empty
 //! it, or give it another key. The runtime refuses any call into a program
 //! already running, unless it calls itself, so only what a `Passthrough`
-//! calls directly, as the transaction signed, reaches Vector. Vector checks
-//! nothing for this: if the runtime ever allowed it, this test fails.
+//! calls directly, as the transaction signed, reaches Vector. Vector relies
+//! on that: if the runtime ever stopped refusing, this test fails.
 
 use ed25519_dalek::SigningKey;
 use mollusk_svm::{

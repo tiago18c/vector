@@ -6,26 +6,40 @@
 //!
 //! ```text
 //! account:  header (112 bytes, the verifier's address in it) || identity
-//! Verify:   data: 0 || signature, or 1 || next_key || signature
-//!           accounts: vector, message
+//! Verify:   data: the signature, as the verifier reads it
+//!           accounts: vector, digest
 //! Expand:   data: none
 //!           accounts: vector
 //! ```
 //!
 //! `Verify` is the verifier's instruction. The address of its second account
-//! is the message: 32 bytes that every signer of a transaction signs. It
-//! fails unless `signature` is the identity's over [`signed`] of the message.
-//! It writes nothing. It has no other account: no signature would cover
-//! one, so Vector's `Advance` refuses a `Verify` with more.
+//! is the digest: 32 bytes that every signer of a transaction signs. It fails
+//! unless the data is a signature of the identity over [`signed`] of the
+//! digest. A `Verify` means something only to Vector's `Advance` right after
+//! it, which checks its program, its vector account, and that the digest is
+//! this transaction at the signers' nonces. The `Verify`s and the `Advance`
+//! all succeed, or the transaction fails. So every instruction of a verifier
+//! that succeeds with a vector account first and a second account after it
+//! must check a signature: any other instruction takes no vector account
+//! first.
+//!
+//! The digest covers the whole transaction, as the instructions sysvar holds
+//! it, but two parts of each `Verify` (see [`transaction_parts`]), which
+//! cannot be in it: its own address, which is the digest, and the data, which
+//! is made over the digest. The data's length is covered, so a signature
+//! cannot be padded or cut. Whoever relays a transaction can swap the data
+//! for other bytes of the same length: so a verifier reads from it only what
+//! it binds itself, to the signature it checks or to the identity.
+//!
+//! A verifier writes nothing: a `Verify` sent without its `Advance`, with a
+//! signature copied from a broadcast transaction, changes nothing.
+//!
+//! The `Advance` can give a signer a new 32-byte identity, which the digest
+//! covers: a key that signs once, or once per leaf (Winternitz, XMSS), has a
+//! hash that commits to the key as its identity, and names the next one.
 //!
 //! Check the length of everything. `Initialize` stores any key as given, so
-//! the verifier is what refuses a malformed one. Refuse a next key, unless
-//! the scheme's keys rotate.
-//!
-//! A `Verify` means something only to Vector's `Advance` right after it,
-//! which checks that the message is this transaction at the signers' nonces,
-//! and then stores `next_key`, if there is one, as the identity. The
-//! `Verify`s and the `Advance` all succeed, or the transaction fails.
+//! the verifier is what refuses a malformed one.
 //!
 //! `Expand` is how an identity becomes more than the key it was created with.
 //! Vector's `Initialize` creates the account holding the key. It then calls
@@ -41,22 +55,26 @@
 //! already under way.
 #![no_std]
 
-use pinocchio::{error::ProgramError, AccountView, ProgramResult};
+use pinocchio::{error::ProgramError, AccountView, Address, ProgramResult};
+use solana_address::declare_id;
+
+// The Vector program.
+declare_id!("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
 
 /// What every signature starts with. A key signs `vector:` and then the
-/// message, never the message alone, so a signature made for some other
+/// digest, never the digest alone, so a signature made for some other
 /// purpose over 32 bytes (a login challenge, say) is not an authorization.
 pub const SIGNED_PREFIX: &[u8; 7] = b"vector:";
 
-/// Length of [`signed`]: the prefix, then the message.
+/// Length of [`signed`]: the prefix, then the digest.
 pub const SIGNED_LEN: usize = SIGNED_PREFIX.len() + 32;
 
-/// What a key signs for `message`: `"vector:" || message`. A scheme that
+/// What a key signs for `digest`: `"vector:" || digest`. A scheme that
 /// signs a fixed 32 bytes signs its SHA-256.
-pub fn signed(message: &[u8; 32]) -> [u8; SIGNED_LEN] {
+pub fn signed(digest: &[u8; 32]) -> [u8; SIGNED_LEN] {
     let mut signed = [0; SIGNED_LEN];
     signed[..SIGNED_PREFIX.len()].copy_from_slice(SIGNED_PREFIX);
-    signed[SIGNED_PREFIX.len()..].copy_from_slice(message);
+    signed[SIGNED_PREFIX.len()..].copy_from_slice(digest);
     signed
 }
 
@@ -68,6 +86,9 @@ pub const IDENTITY: usize = 112;
 /// Where a vector account holds the length of its key (u16 LE).
 pub const KEY_LEN: usize = 106;
 
+/// Where a vector account holds the address of its verifier.
+pub const VERIFIER: usize = 64;
+
 /// The identity in the vector account holding `account`, in two: the key as
 /// Vector was given it, and what `Expand` has returned for it so far.
 pub fn key_and_added(account: &[u8]) -> Option<(&[u8], &[u8])> {
@@ -78,67 +99,102 @@ pub fn key_and_added(account: &[u8]) -> Option<(&[u8], &[u8])> {
 /// The most an `Expand` returns: all the return data the runtime carries.
 pub const EXPAND_LEN: usize = pinocchio::cpi::MAX_RETURN_DATA;
 
+// The instructions sysvar is the number of instructions and where each
+// starts (u16 LE each), the instructions, then the index of the running one
+// (u16 LE). An instruction is the number of its accounts (u16 LE), the flags
+// (u8) and address of each, the program, the length of the data (u16 LE)
+// and the data.
+
+fn u16_at(bytes: &[u8], at: usize) -> Option<usize> {
+    Some(u16::from_le_bytes(*bytes.get(at..)?.first_chunk()?).into())
+}
+
+/// The parts of the instructions sysvar `sysvar` that the digest covers, for
+/// the `Verify`s at `verifies`, in order: all of it but the digest's address
+/// in each, which is the digest itself, and its data, which is made over it.
+/// Writes them to `parts`, and returns how many: `1 + 3 * verifies.len()`.
+/// Vector's `Advance` hashes them, and so does a client that signs.
+pub fn transaction_parts<'a>(
+    sysvar: &'a [u8],
+    verifies: &[usize],
+    parts: &mut [&'a [u8]],
+) -> Option<usize> {
+    /// The digest's address: after the number of accounts, the vector (its
+    /// flags and address), and the digest's flags.
+    const DIGEST: usize = 2 + 1 + 32 + 1;
+    let mut from = 0;
+    for (index, &verify) in verifies.iter().enumerate() {
+        if verify >= u16_at(sysvar, 0)? {
+            return None;
+        }
+        let start = u16_at(sysvar, 2 + 2 * verify)?;
+        let instruction = sysvar.get(start..)?;
+        // Its data starts after its accounts, its program and the data's length.
+        let data = 2 + 33 * u16_at(instruction, 0)? + 32 + 2;
+        let instruction = instruction.get(..data + u16_at(instruction, data - 2)?)?;
+        let [gap, head, tail] = parts.get_mut(3 * index..3 * index + 3)? else {
+            return None;
+        };
+        *gap = sysvar.get(from..start)?;
+        *head = instruction.get(..DIGEST)?;
+        *tail = instruction.get(DIGEST + 32..data)?;
+        from = start + instruction.len();
+    }
+    *parts.get_mut(3 * verifies.len())? = sysvar.get(from..)?;
+    Some(1 + 3 * verifies.len())
+}
+
 /// One signer's part of an advance, as its verifier checks it.
-#[derive(Clone, Copy, Debug)]
+#[derive(Debug)]
 pub struct Entry<'a> {
     /// What the signature is over, behind [`SIGNED_PREFIX`].
-    pub message: &'a [u8; 32],
-    /// What the identity becomes, as long as the identity; `None` for one
-    /// that stays. The message covers it.
-    pub next_key: Option<&'a [u8]>,
+    pub digest: &'a [u8; 32],
+    /// The `Verify`'s data.
     pub signature: &'a [u8],
 }
 
-impl<'a> Entry<'a> {
-    /// Read the data of a `Verify` on `message`, for an identity of
-    /// `identity_len` bytes.
-    pub fn parse(message: &'a [u8; 32], data: &'a [u8], identity_len: usize) -> Option<Self> {
-        let (next_key, signature) = match data.split_first()? {
-            (0, signature) => (None, signature),
-            (1, rest) => {
-                let (next_key, signature) = rest.split_at_checked(identity_len)?;
-                (Some(next_key), signature)
-            }
-            _ => return None,
-        };
-        Some(Self {
-            message,
-            next_key,
-            signature,
-        })
-    }
-}
-
 /// The body of a verifier's entrypoint: `check` the identity of the vector
-/// account against the [`Entry`] that `data` and the message make.
+/// account against the [`Entry`] that `data` and the accounts make.
 ///
-/// Accounts:
+/// Accounts: the vector account, then the digest, whose address is what the
+/// key signed. Any more is refused.
 ///
-/// 1. vector
-/// 2. message: its address is what the key signed
-///
-/// Neither account is checked here. A `Verify` is worth something only to
-/// the `Advance` after it, which checks both against its own.
+/// The vector account is Vector's and names `program_id` as its verifier, or
+/// this fails: so the identity is that of the one vector account of this
+/// verifier and that identity. The digest is not checked here: a `Verify` is
+/// worth something only to the `Advance` after it, which checks it against
+/// its own.
 ///
 /// With the vector account alone this is an `Expand`, and it returns nothing:
 /// the identity is the key the account was created with.
 pub fn verify(
+    program_id: &Address,
     accounts: &[AccountView],
     data: &[u8],
-    check: impl FnOnce(&[u8], &Entry) -> ProgramResult,
+    check: impl FnOnce(&[u8], Entry) -> ProgramResult,
 ) -> ProgramResult {
-    let (vector, message) = match accounts {
-        [_vector] => return Ok(()),
-        [vector, message] => (vector, message),
-        [] => return Err(ProgramError::NotEnoughAccountKeys),
-        // No signature covers a third account: it is not the verifier's to read.
-        _ => return Err(ProgramError::InvalidArgument),
+    let [vector, rest @ ..] = accounts else {
+        return Err(ProgramError::NotEnoughAccountKeys);
     };
+    if !vector.owned_by(&ID) {
+        return Err(ProgramError::IllegalOwner);
+    }
     let account = vector.try_borrow()?;
-    let identity = account
-        .get(IDENTITY..)
-        .ok_or(ProgramError::InvalidAccountData)?;
-    let entry = Entry::parse(message.address().as_array(), data, identity.len())
-        .ok_or(ProgramError::InvalidInstructionData)?;
-    check(identity, &entry)
+    if account.get(VERIFIER..VERIFIER + 32) != Some(program_id.as_ref()) {
+        return Err(ProgramError::InvalidAccountData);
+    }
+    match rest {
+        [] => Ok(()),
+        [digest] => {
+            let identity = account
+                .get(IDENTITY..)
+                .ok_or(ProgramError::InvalidAccountData)?;
+            let entry = Entry {
+                digest: digest.address().as_array(),
+                signature: data,
+            };
+            check(identity, entry)
+        }
+        _ => Err(ProgramError::InvalidArgument),
+    }
 }
