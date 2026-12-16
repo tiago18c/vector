@@ -16,16 +16,18 @@ pub use solana_xmss::PUBLIC_KEY_LEN as XMSS_PUBLIC_KEY_LEN;
 use vector_signer::{signed, signed_hash, SignError, VectorSigner};
 
 // The address each verifier in `verifiers/` is built for.
-pub const ED25519: Address = Address::from_str_const("ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG");
-pub const MLDSA44: Address = Address::from_str_const("MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA");
+pub const ED25519: Address =
+    Address::from_str_const("24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN");
+pub const MLDSA44: Address =
+    Address::from_str_const("CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3");
 pub const FALCON512: Address =
-    Address::from_str_const("Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb");
+    Address::from_str_const("9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH");
 pub const SECP256K1: Address =
     Address::from_str_const("7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV");
 pub const EIP191: Address = Address::from_str_const("2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3");
 pub const WINTERNITZ: Address =
     Address::from_str_const("9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv");
-pub const XMSS: Address = Address::from_str_const("xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt");
+pub const XMSS: Address = Address::from_str_const("GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav");
 
 /// What an ML-DSA-44 account is created with, and what it holds once its
 /// verifier has added the key prepared.

@@ -16,7 +16,7 @@ export enum VectorInstruction {
 }
 
 /** The Vector program: one program for every signing scheme. */
-export const PROGRAM_ID = new PublicKey("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
+export const PROGRAM_ID = new PublicKey("CWSpjDVMTpnnxadpt99jxDML7zKN2CNP4fKpBNt4Rbug");
 
 /**
  * The program's own errors, as `ProgramError::Custom(code)`; every other

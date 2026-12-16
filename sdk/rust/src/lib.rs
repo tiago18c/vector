@@ -24,7 +24,7 @@ pub use state::{NonceAccount, VectorAccount, VECTOR_SEED};
 #[cfg(feature = "idl")]
 codama::codama_program!(
     name = "vector",
-    address = "vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV"
+    address = "CWSpjDVMTpnnxadpt99jxDML7zKN2CNP4fKpBNt4Rbug"
 );
 pub use vector_interface::ID;
 

@@ -7,7 +7,7 @@ import { signed, vectorSigner, type SignBytes, type VectorSigner } from "../sign
 export const ED25519_SIGNATURE_LEN = 64;
 
 /** The Ed25519 verifier. */
-export const ED25519 = new PublicKey("ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG");
+export const ED25519 = new PublicKey("24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN");
 
 /**
  * The signer of a 32-byte public key. `sign` signs the bytes it is given, as

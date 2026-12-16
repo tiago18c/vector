@@ -15,12 +15,12 @@
   "winternitzSignatureLen": 890,
   "xmssSignatureLen": 1082,
   "verifiers": {
-    "ed25519": "ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG",
-    "mldsa44": "MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA",
-    "falcon512": "Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb",
+    "ed25519": "24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN",
+    "mldsa44": "CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3",
+    "falcon512": "9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH",
     "secp256k1": "7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV",
     "eip191": "2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3",
     "winternitz": "9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv",
-    "xmss": "xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt"
+    "xmss": "GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav"
   }
 }
