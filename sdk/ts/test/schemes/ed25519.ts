@@ -7,7 +7,7 @@ import { verifierKey, type Key } from "../../src/key.js";
 export const ED25519_SIGNATURE_LEN = 64;
 
 /** The Ed25519 verifier. */
-export const ED25519 = new PublicKey("ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG");
+export const ED25519 = new PublicKey("24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN");
 
 /** A 32-byte public key. Its private key signs the message as any Ed25519 key or wallet does. */
 export function ed25519(publicKey: Uint8Array): Key {

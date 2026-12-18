@@ -127,21 +127,21 @@ const migrated = vector(mldsa44(publicKey), account.address);
 
 ## Verifiers
 
-Each one lives in a repository of its own, with its program, its SDK and its tests. Vector itself is `vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV`.
+Each one lives in a repository of its own, with its program, its SDK and its tests. Vector itself is `CWSpjDVMTpnnxadpt99jxDML7zKN2CNP4fKpBNt4Rbug`.
 
 | In audit | Key | Signature | Compute units | Program ID |
 |---|---|---|---|---|
-| [**Ed25519**](https://github.com/blueshift-gg/vector-ed25519) | 32 B | 64 B | 5.1K | `ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG` |
-| [**ML-DSA-44**](https://github.com/blueshift-gg/vector-mldsa44), post-quantum (FIPS 204) | 1,312 B | 2,420 B | 260K | `MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA` |
+| [**Ed25519**](https://github.com/blueshift-gg/vector-ed25519) | 32 B | 64 B | 5.1K | `24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN` |
+| [**ML-DSA-44**](https://github.com/blueshift-gg/vector-mldsa44), post-quantum (FIPS 204) | 1,312 B | 2,420 B | 260K | `CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3` |
 
 | Unaudited | Key | Signature | Compute units | Program ID |
 |---|---|---|---|---|
 | [**EIP-191**](https://github.com/blueshift-gg/vector-eip191), any Ethereum wallet | 20 B | 65 B | 26.8K | `2qdiekznRVFMRWSYFkSsc3uB66fPg4z8jbvj9ScTVXg3` (placeholder) |
 | [**secp256k1**](https://github.com/blueshift-gg/vector-secp256k1), plain ECDSA | 33 B | 64 B | 71.3K | `7BiUuJ89VjbsRCVW7gUxCCXvFm76cEVjyBXLDnqBMkcV` (placeholder) |
-| [**Falcon-512**](https://github.com/blueshift-gg/vector-falcon512), post-quantum | 897 B | 666 B | 165–175K | `Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb` |
+| [**Falcon-512**](https://github.com/blueshift-gg/vector-falcon512), post-quantum | 897 B | 666 B | 165–175K | `9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH` |
 | [**Winternitz**](https://github.com/blueshift-gg/vector-winternitz), post-quantum, one signature per key | 41 B | 849 B | 36.9K | `9hvXnkBzR3WgFzx5BhVR4NDhKwHRtFR2EK1UjcdJorv` (placeholder) |
-| [**XMSS**](https://github.com/blueshift-gg/vector-xmss), post-quantum, 256 signatures per key | 41 B | 1,037 B | 38.3K | `xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt` |
-| [**MAYO-2**](https://github.com/blueshift-gg/vector-mayo2), post-quantum, the smallest post-quantum signature here | 2,928 B | 239 B | 429K | `mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1` |
+| [**XMSS**](https://github.com/blueshift-gg/vector-xmss), post-quantum, 256 signatures per key | 41 B | 1,037 B | 38.3K | `GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav` |
+| [**MAYO-2**](https://github.com/blueshift-gg/vector-mayo2), post-quantum, the smallest post-quantum signature here | 2,928 B | 239 B | 429K | `D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW` |
 
 The compute units are one signer's `Verify` and `Advance`, measured in Mollusk on the verifiable builds. They vary a little with the key and the transaction, and Falcon-512's with each signature.
 

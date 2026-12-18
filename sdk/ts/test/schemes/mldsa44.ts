@@ -10,7 +10,7 @@ export const MLDSA44_SIGNATURE_LEN = 2420;
 export const MLDSA44_IDENTITY_LEN = 21856;
 
 /** The ML-DSA-44 (FIPS 204) verifier. */
-export const MLDSA44 = new PublicKey("MLDSA44TaUaTDm3hyxNPM5JTq4ZnjVLeRKicWeXuWzA");
+export const MLDSA44 = new PublicKey("CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3");
 
 /** A 1,312-byte public key. Its private key signs the message with an empty context. */
 export function mldsa44(publicKey: Uint8Array): Key {

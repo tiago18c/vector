@@ -26,7 +26,7 @@ function u32(leaf: number): Uint8Array {
 }
 
 /** The XMSS verifier. */
-export const XMSS = new PublicKey("xmssJw63Hfa9EfEjaWf4ukGsBp2XNRYoMeyxQb1HmFt");
+export const XMSS = new PublicKey("GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav");
 
 /**
  * The identity of `publicKey` when `leaf` is the lowest that may sign:
